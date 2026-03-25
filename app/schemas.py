@@ -15,3 +15,10 @@ class AgentResponse(BaseModel):
     tool_result: Optional[Dict[str, Any]] = None
     final_answer: str
     steps: List[str] = Field(default_factory=list)
+
+
+class DebugConfigResponse(BaseModel):
+    app_env: str
+    openai_model: str
+    openai_api_key_present: bool
+    openai_api_key_masked: Optional[str] = None
